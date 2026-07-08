@@ -1,0 +1,39 @@
+name: Robot Framework CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas de API
+        run: robot --outputdir resultados --output output_api.xml --log log_api.html --report report_api.html api
+
+      - name: Ejecutar suite de regresión (API + UI headless)
+        run: robot --outputdir resultados --output output_regresion.xml --log log_regresion.html --report report_regresion.html 07_regresion_completa.robot
+
+      - name: Consolidar resultados con rebot
+        if: always()
+        run: rebot --outputdir resultados --name "Suite Consolidada" resultados/output_api.xml resultados/output_regresion.xml
+
+      - name: Publicar resultados como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-robot-framework
+          path: resultados/

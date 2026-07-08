@@ -1,0 +1,19 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+
+# Resultados de ejecución (se regeneran; se mantiene la carpeta con .gitkeep)
+resultados/*
+!resultados/.gitkeep
+
+# Artefactos de Robot Framework / Pabot en la raíz
+output.xml
+log.html
+report.html
+selenium-screenshot-*.png
+.pabotsuitenames
+pabot_results/
